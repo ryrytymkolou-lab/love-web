@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ขอทำความรู้จัก</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.6;
+    }
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .yes {
+      background-color: #4caf50;
+      color: #fff;
+    }
+    .maybe {
+      background-color: #ffb300;
+      color: #fff;
+    }
+    .no {
+      background-color: #e57373;
+      color: #fff;
+    }
+    #result {
+      margin-top: 18px;
+      font-weight: 500;
+    }
+      .hearts span {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hearts"></div>
+    <h1>ขอจีบ 💘</h1>
+    <p>
+      เราอยากบอกความรู้สึกดี ๆ ที่มีให้ 😊💖<br>
+      ไม่ได้คาดหวังอะไร แค่อยากขอจีบแบบสุภาพ ๆ<br>
+      ถ้าไม่สะดวก ปฏิเสธได้เลย เราเข้าใจนะ
+    </p>
+
+    <p style="margin-top:8px">💗 💕 💞 💓</p>
+
+    <p style="margin-top:8px">💘 💗 💓 💞</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="answer('ขอบคุณมาก ยินดีที่ได้ทำความรู้จัก 😊')">โอเค</button>
+      <button class="maybe" onclick="answer('ไม่เป็นไร ค่อยคุยกันได้ในโอกาสหน้า 🙂')">ขอคิดดูก่อน</button>
+      <button class="no" onclick="answer('เข้าใจและเคารพการตัดสินใจ ขอบคุณที่บอกตรง ๆ')">ไม่สะดวก</button>
+    </div>
+
+    <div id="result"></div>
+
+    <div style="margin-top:14px">
+      <button onclick="playMusic()">🎵 เปิดเพลง</button>
+      <audio id="bgm" preload="auto">
+        <!-- ใส่ไฟล์เพลงของคุณเอง เช่น พบรัก.mp3 -->
+        <source src="พบรัก.mp3" type="audio/mpeg" />
+      </audio>
+      <div style="font-size:0.85rem;color:#666;margin-top:6px">
+        * โทรศัพท์ต้องแตะปุ่มก่อน เพลงจึงจะเล่นได้
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // เอฟเฟคหัวใจลอย
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.textContent = ['💖','💗','💓','💞','💕'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.bottom = '-20px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 600);
+
+    function playMusic() {
+      const audio = document.getElementById('bgm');
+      audio.volume = 0.6;
+      audio.play();
+    }
+
+    function answer(text) {
+      document.getElementById('result').textContent = text;
+    }
+  </script>
+</body>
+</html>
